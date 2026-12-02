@@ -1,0 +1,49 @@
+ZENITH DIGITAL — CUSTOMER PORTAL SETUP
+
+WHAT IS INCLUDED
+- Existing ZENITH Digital homepage
+- Customer sign-up and login
+- Password reset email flow
+- Customer profile (name and phone)
+- Service request/order submission
+- Customer order tracking
+- Admin view for all orders and order-status updates
+
+IMPORTANT: The portal interface is built, but real accounts and order storage will NOT work until you connect a Supabase project. GitHub Pages only hosts the static website; Supabase provides authentication and the database.
+
+PART 1 — CREATE THE BACKEND
+1. Open https://supabase.com in Chrome and create a free account/project.
+2. Create a new project named zenith-digital. Save the database password privately; do not send it to anyone.
+3. In the project dashboard, open SQL Editor > New query.
+4. Open supabase-schema.sql from this package, copy all its contents, paste into SQL Editor, and click Run.
+5. Open Project Settings > API (or Data API / API Keys depending on dashboard version).
+6. Copy the Project URL and the publishable/anon key. NEVER use the service_role or secret key in website code.
+
+PART 2 — CONNECT THE WEBSITE
+1. In your GitHub repository, open portal.js and tap Edit (pencil).
+2. At the top, replace PASTE_YOUR_SUPABASE_PROJECT_URL with your Project URL, keeping the quotation marks.
+3. Replace PASTE_YOUR_SUPABASE_ANON_KEY with the publishable/anon key, keeping the quotation marks.
+4. Commit the changes.
+5. In Supabase Authentication > URL Configuration, set Site URL to your exact GitHub Pages website URL, for example https://YOUR-GITHUB-USERNAME.github.io/REPOSITORY-NAME/ . Add the same URL to Redirect URLs (and the portal page URL if Supabase requires it).
+6. In Authentication > Providers, ensure Email is enabled. For real customers, keep email confirmation enabled.
+
+PART 3 — MAKE YOUR ACCOUNT THE ADMIN
+1. Sign up through your live portal using the email address you want to own the admin account.
+2. Confirm your email if Supabase asks you to.
+3. In Supabase SQL Editor, run this query after replacing the email:
+   update public.profiles set role='admin' where id=(select id from auth.users where email='YOUR_ADMIN_EMAIL');
+4. Log out and log back in. The Admin panel will appear. Do not give admin access to customers.
+
+PART 4 — PUBLISH AND TEST
+1. Commit portal.html, portal.css, portal.js, supabase-schema.sql, SETUP-GUIDE.txt, index.html and any changed files to the ROOT of the same GitHub repository as index.html.
+2. Wait for GitHub Pages to redeploy.
+3. Open your live site and tap Customer Login / Customer Portal.
+4. Create a test customer account, confirm email, log in, submit a test service request, and check that it appears under My orders.
+5. Test admin login separately and change the test order status.
+
+SECURITY NOTES
+- Never paste your Supabase database password or service_role/secret key into portal.js or GitHub.
+- The browser publishable/anon key is designed to be public; Row Level Security policies in supabase-schema.sql protect customer data.
+- Admin promotion must only be done by the project owner in the Supabase SQL editor.
+- Do not collect payment card details in this static portal. Add a reputable payment provider integration separately if needed.
+- This package does not create a custom domain, email delivery service, payment processing, or live chat.
