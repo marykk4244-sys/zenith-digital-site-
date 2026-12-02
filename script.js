@@ -1,5 +1,5 @@
 // Add your real business email below before publishing.
-const BUSINESS_EMAIL = "REPLACE_WITH_YOUR_BUSINESS_EMAIL";
+const BUSINESS_EMAIL = "vowolabi48@gmail.com";
 
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
