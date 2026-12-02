@@ -1,6 +1,6 @@
 // Add your Supabase Project URL and anon/publishable key after creating your project.
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://uggglcotrkdqiugmdnej.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_X98zgAvOMBO9LclKhR3-3w_58hHh1YN";
 const CONFIGURED = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const $ = id => document.getElementById(id);
 const authCard = $('auth-card'), dashboard = $('dashboard');
