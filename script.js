@@ -17,7 +17,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 document.getElementById("contact-form").addEventListener("submit", event => {
   event.preventDefault();
-  if (BUSINESS_EMAIL === "REPLACE_WITH_YOUR_BUSINESS_EMAIL") {
+  if (BUSINESS_EMAIL === "vowolabi48@gmail.com") {
     alert("The website is ready, but the business email has not been added yet. Open script.js and replace BUSINESS_EMAIL with your real business email.");
     return;
   }
@@ -27,5 +27,5 @@ document.getElementById("contact-form").addEventListener("submit", event => {
     "Name: " + data.get("name") + "\nReply contact: " + data.get("reply") +
     "\nService: " + data.get("service") + "\n\nMessage:\n" + data.get("message")
   );
-  window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
+  window.location.href = `mailto:${vowolabi48@gmail.com ?subject=${subject}&body=${body}`;
 });
